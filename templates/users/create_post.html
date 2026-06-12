@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Create Post — Tradexa{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>✍️ Create a Post</h2>
+        <p style="color:#666;margin-bottom:20px;">Posting as <strong>{{ user.username }}</strong></p>
+        <form method="POST" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="errorlist">
+                            {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Publish Post</button>
+        </form>
+        <p class="text-center mt-16"><a href="/my-posts/" class="link">View my posts →</a></p>
+    </div>
+</div>
+{% endblock %}
